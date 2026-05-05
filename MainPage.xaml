@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Screens.Maui.MainPage"
+             BackgroundColor="#F4EFE6">
+
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text="File">
+            <MenuFlyoutItem Text="Capture Area"
+                            Clicked="OnCaptureClicked">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="N" Modifiers="Cmd" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Save"
+                            Clicked="OnSaveClicked">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="S" Modifiers="Cmd" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+        </MenuBarItem>
+
+        <MenuBarItem Text="Edit">
+            <MenuFlyoutItem Text="Copy"
+                            Clicked="OnCopyClicked">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="C" Modifiers="Cmd" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Undo"
+                            Clicked="OnUndoClicked">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="Z" Modifiers="Cmd" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Redo"
+                            Clicked="OnRedoClicked">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="Z" Modifiers="Cmd,Shift" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <Grid x:Name="RootLayout" RowDefinitions="Auto,*,Auto" Padding="14" RowSpacing="10">
+        <Border BackgroundColor="#F8F3EB"
+                Stroke="#D7CEC0"
+                StrokeShape="RoundRectangle 16"
+                Padding="8,6">
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                <ScrollView Orientation="Horizontal">
+                    <HorizontalStackLayout Spacing="6">
+                    <ImageButton x:Name="UndoButton"
+                                Clicked="OnUndoClicked"
+                                IsEnabled="False"
+                        Padding="9"
+                        WidthRequest="38"
+                        HeightRequest="38"
+                        BackgroundColor="#E6DED0"
+                        AutomationId="Undo">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="↶" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="RedoButton"
+                                Clicked="OnRedoClicked"
+                                IsEnabled="False"
+                        Padding="9"
+                        WidthRequest="38"
+                        HeightRequest="38"
+                        BackgroundColor="#E6DED0"
+                        AutomationId="Redo">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="↷" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                        <BoxView WidthRequest="1" Margin="6,4" Color="#D7CEC0" />
+
+                    <ImageButton x:Name="ArrowToolButton" Clicked="OnToolButtonClicked" CommandParameter="Arrow" AutomationId="Arrow" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="➚" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="PenToolButton" Clicked="OnToolButtonClicked" CommandParameter="Pen" AutomationId="Pen" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="✎" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="RectToolButton" Clicked="OnToolButtonClicked" CommandParameter="Rectangle" AutomationId="Rectangle" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="▭" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="LineToolButton" Clicked="OnToolButtonClicked" CommandParameter="Line" AutomationId="Line" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="／" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="EraserToolButton" Clicked="OnToolButtonClicked" CommandParameter="Eraser" AutomationId="Eraser" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="⌫" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="HighlightToolButton" Clicked="OnToolButtonClicked" CommandParameter="Highlight" AutomationId="Highlight" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="▤" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="BlurToolButton" Clicked="OnToolButtonClicked" CommandParameter="Blur" AutomationId="Blur" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="▒" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="TextToolButton" Clicked="OnToolButtonClicked" CommandParameter="Text" AutomationId="Text" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="T" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                    <ImageButton x:Name="EllipseToolButton" Clicked="OnToolButtonClicked" CommandParameter="Ellipse" AutomationId="Ellipse" Padding="9" WidthRequest="38" HeightRequest="38" BackgroundColor="#E6DED0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="◯" Size="18" Color="#173039" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                        <BoxView WidthRequest="1" Margin="6,4" Color="#D7CEC0" />
+
+                        <Picker x:Name="WidthPicker"
+                                WidthRequest="96"
+                                Title="Width"
+                                SelectedIndexChanged="OnWidthPresetChanged" />
+
+                        <Label x:Name="StrokeLabel"
+                               VerticalTextAlignment="Center"
+                               Text="3 px"
+                               FontSize="12"
+                               TextColor="#5B6B70" />
+
+                        <BoxView WidthRequest="1" Margin="6,4" Color="#D7CEC0" />
+
+                        <Button x:Name="RedColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#D23B3B" BackgroundColor="#D23B3B" Text="" BorderWidth="2" BorderColor="#D23B3B" />
+                        <Button x:Name="WhiteColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#FFFFFF" BackgroundColor="#FFFFFF" Text="" BorderWidth="2" BorderColor="#C9C1B2" />
+                        <Button x:Name="OrangeColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#D48A22" BackgroundColor="#D48A22" Text="" BorderWidth="2" BorderColor="#D48A22" />
+                        <Button x:Name="GreenColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#4F9A43" BackgroundColor="#4F9A43" Text="" BorderWidth="2" BorderColor="#4F9A43" />
+                        <Button x:Name="BlueColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#2E5AAC" BackgroundColor="#2E5AAC" Text="" BorderWidth="2" BorderColor="#2E5AAC" />
+                        <Button x:Name="BlackColorButton" WidthRequest="30" HeightRequest="30" CornerRadius="15" Padding="0" Clicked="OnColorClicked" CommandParameter="#111111" BackgroundColor="#111111" Text="" BorderWidth="2" BorderColor="#111111" />
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,180,Auto,*" ColumnSpacing="10">
+                    <Label Text="Text size"
+                           VerticalTextAlignment="Center"
+                           FontSize="12"
+                           TextColor="#5B6B70" />
+                    <Slider Grid.Column="1"
+                            x:Name="FontSizeSlider"
+                            Minimum="12"
+                            Maximum="72"
+                            Value="20"
+                            ValueChanged="OnFontSizeChanged" />
+                    <Label Grid.Column="2"
+                           x:Name="FontSizeLabel"
+                           VerticalTextAlignment="Center"
+                           Text="20 pt"
+                           FontSize="12"
+                           TextColor="#5B6B70" />
+                    <Label Grid.Column="3"
+                           x:Name="StatusLabel"
+                           HorizontalTextAlignment="End"
+                           VerticalTextAlignment="Center"
+                           Text="Capture an area to start editing."
+                           FontSize="12"
+                           TextColor="#5B6B70" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#1A2329"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="16">
+            <ScrollView Orientation="Both">
+                <Grid x:Name="EditorSurface"
+                      Padding="8"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center">
+                    <Grid x:Name="CanvasHost"
+                          BackgroundColor="White"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center">
+                        <Image x:Name="ScreenshotImage"
+                               Aspect="AspectFill" />
+                        <GraphicsView x:Name="OverlayView"
+                                      StartInteraction="OnCanvasStartInteraction"
+                                      DragInteraction="OnCanvasDragInteraction"
+                                      EndInteraction="OnCanvasEndInteraction" />
+                    </Grid>
+                </Grid>
+            </ScrollView>
+        </Border>
+
+        <Border Grid.Row="2"
+                BackgroundColor="#F8F3EB"
+                Stroke="#D7CEC0"
+                StrokeShape="RoundRectangle 16"
+                Padding="10,8">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                <Button x:Name="CopyButton"
+                Text="Copy"
+                        Clicked="OnCopyClicked"
+                        IsEnabled="False"
+                Padding="14,10"
+                MinimumWidthRequest="88" />
+                <Button Grid.Column="1"
+                        x:Name="SaveButton"
+                        Text="Save"
+                        Clicked="OnSaveClicked"
+                        IsEnabled="False"
+                Padding="14,10"
+                MinimumWidthRequest="88" />
+            <Button Grid.Column="3"
+                HorizontalOptions="End"
+                Text="Capture"
+                Clicked="OnCaptureClicked"
+                Padding="14,10"
+                MinimumWidthRequest="92" />
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>
